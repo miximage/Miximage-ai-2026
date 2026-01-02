@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Neumorphic Design System */
+
+@layer base {
+  :root {
+    /* Professional Dark Workstation Theme - Indigo Accent */
+    --background: 240 6% 6%;
+    --foreground: 240 5% 80%;
+
+    --card: 240 6% 8%;
+    --card-foreground: 240 5% 85%;
+
+    --popover: 240 6% 10%;
+    --popover-foreground: 240 5% 85%;
+
+    /* Primary - Indigo accent for pro look */
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Zinc subtle */
+    --secondary: 240 5% 16%;
+    --secondary-foreground: 240 5% 75%;
+
+    --muted: 240 5% 14%;
+    --muted-foreground: 240 5% 50%;
+
+    --accent: 239 70% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 18%;
+    --input: 240 6% 12%;
+    --ring: 239 84% 67%;
+
+    --radius: 0.5rem;
+
+    /* Pro Workstation Shadows */
+    --shadow-light: 240 6% 12%;
+    --shadow-dark: 240 6% 3%;
+    
+    /* Neumorphic specific - dark mode only */
+    --neu-bg: 240 6% 10%;
+    --neu-shadow-light: hsl(240 6% 14%);
+    --neu-shadow-dark: hsl(240 6% 4%);
+    --neu-inset-light: hsl(240 6% 13%);
+    --neu-inset-dark: hsl(240 6% 6%);
+
+    /* Workspace specific */
+    --workspace-bg: 240 6% 7%;
+    --sidebar-bg: 240 6% 9%;
+    --panel-border: 240 5% 16%;
+  }
+
+  .dark {
+    /* Dark mode is the default now - keep same values */
+    --background: 240 6% 6%;
+    --foreground: 240 5% 80%;
+
+    --card: 240 6% 8%;
+    --card-foreground: 240 5% 85%;
+
+    --popover: 240 6% 10%;
+    --popover-foreground: 240 5% 85%;
+
+    --primary: 190 85% 50%;
+    --primary-foreground: 240 6% 6%;
+
+    --secondary: 240 5% 16%;
+    --secondary-foreground: 240 5% 75%;
+
+    --muted: 240 5% 14%;
+    --muted-foreground: 240 5% 50%;
+
+    --accent: 190 70% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 18%;
+    --input: 240 6% 12%;
+    --ring: 190 85% 50%;
+
+    --neu-bg: 240 6% 10%;
+    --neu-shadow-light: hsl(240 6% 14%);
+    --neu-shadow-dark: hsl(240 6% 4%);
+    --neu-inset-light: hsl(240 6% 13%);
+    --neu-inset-dark: hsl(240 6% 6%);
+
+    --workspace-bg: 240 6% 9%;
+    --sidebar-bg: 240 6% 7%;
+    --panel-border: 240 5% 16%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Poppins', 'Noto Sans Thai', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', 'Noto Sans Thai', sans-serif;
+  }
+}
+
+/* Pro Workstation Utility Classes */
+@layer components {
+  /* Sidebar panel styling */
+  .sidebar-panel {
+    background: hsl(var(--sidebar-bg));
+    border-right: 1px solid hsl(var(--panel-border));
+  }
+
+  /* Workspace area */
+  .workspace-area {
+    background: hsl(var(--workspace-bg));
+  }
+
+  /* Pro flat surface */
+  .pro-flat {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Pro pressed/inset surface */
+  .pro-pressed {
+    background: hsl(var(--input));
+    box-shadow: inset 0 1px 2px hsl(var(--shadow-dark));
+  }
+
+  /* Pro card with subtle border */
+  .pro-card {
+    @apply rounded-lg p-4;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Pro button */
+  .pro-btn {
+    @apply rounded-md px-4 py-2 text-sm font-medium transition-all duration-150;
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .pro-btn:hover {
+    background: hsl(var(--muted));
+    border-color: hsl(var(--muted-foreground) / 0.3);
+  }
+
+  .pro-btn:active, .pro-btn.active {
+    background: hsl(var(--input));
+    box-shadow: inset 0 1px 2px hsl(var(--shadow-dark));
+  }
+
+  /* Pro primary button */
+  .pro-btn-primary {
+    @apply rounded-md px-4 py-2.5 text-sm font-semibold transition-all duration-150;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: none;
+  }
+
+  .pro-btn-primary:hover {
+    background: hsl(190 85% 55%);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .pro-btn-primary:active {
+    background: hsl(190 85% 45%);
+  }
+
+  /* Pro input */
+  .pro-input {
+    @apply rounded-md px-3 py-2 text-sm outline-none transition-all duration-150;
+    background: hsl(var(--input));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .pro-input:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3);
+  }
+
+  /* Style grid chip - for 3-column grid */
+  .style-chip {
+    @apply rounded-md px-2 py-1.5 text-xs font-medium transition-all duration-150 text-center truncate;
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+  }
+
+  .style-chip:hover {
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--muted-foreground) / 0.4);
+  }
+
+  .style-chip.active {
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-2;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* Legacy neumorphic classes for compatibility */
+  .neu-flat {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .neu-pressed {
+    background: hsl(var(--input));
+    box-shadow: inset 0 1px 2px hsl(var(--shadow-dark));
+  }
+
+  .neu-card {
+    @apply rounded-lg p-4;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .neu-btn {
+    @apply rounded-md px-4 py-2 text-sm font-medium transition-all duration-150;
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .neu-btn:hover {
+    background: hsl(var(--muted));
+  }
+
+  .neu-btn:active, .neu-btn.active {
+    background: hsl(var(--input));
+  }
+
+  .neu-btn-primary {
+    @apply rounded-md px-4 py-2.5 text-sm font-semibold transition-all duration-150;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .neu-btn-primary:hover {
+    background: hsl(239 84% 72%);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .neu-input {
+    @apply rounded-md px-3 py-2 text-sm outline-none transition-all duration-150;
+    background: hsl(var(--input));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .neu-input:focus {
+    border-color: hsl(var(--primary));
+  }
+
+  .neu-chip {
+    @apply rounded-md px-2 py-1.5 text-xs font-medium transition-all duration-150;
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+  }
+
+  .neu-chip:hover {
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+
+  .neu-chip.active {
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+  }
+
+  /* Custom scrollbar for workstation */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(240 5% 25%);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(240 5% 35%);
+  }
+}
